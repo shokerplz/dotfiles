@@ -45,6 +45,8 @@
       };
     };
 
+    services.zfs.autoScrub.enable = true;
+
     nix.settings.extra-platforms = ["aarch64-linux"];
 
     # ZFS requires a stable host ID for pool import.
