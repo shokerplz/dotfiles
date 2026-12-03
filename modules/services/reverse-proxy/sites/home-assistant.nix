@@ -28,7 +28,7 @@
           proxyPass = "$home_assistant_upstream";
           proxyWebsockets = true;
           extraConfig = ''
-            set $home_assistant_upstream http://homeassistant.home:8123;
+            set $home_assistant_upstream http://10.0.1.211:8123;
           '';
         };
       };
