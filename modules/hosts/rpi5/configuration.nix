@@ -51,6 +51,7 @@
       music.enable = true;
       n8n.enable = true;
       nixCache.enable = true;
+      nvr.enable = true;
       searxng.enable = true;
     };
 

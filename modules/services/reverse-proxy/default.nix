@@ -19,6 +19,7 @@
       self.nixosModules.reverseProxySiteMusic
       self.nixosModules.reverseProxySiteN8N
       self.nixosModules.reverseProxySiteNixCache
+      self.nixosModules.reverseProxySiteNvr
       self.nixosModules.reverseProxySiteSearxNG
     ];
 

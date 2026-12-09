@@ -29,6 +29,8 @@
   {"target":"https://n8n.ikovalev.nl/healthz/readiness","module":"http_2xx","host":"media-server","service":"n8n","check":"readiness","layer":"edge","ingress":"rpi5"},
   {"target":"http://media-server.home:8888/healthz","module":"http_2xx","host":"media-server","service":"searxng","check":"health","layer":"core"},
   {"target":"https://search.ikovalev.nl/healthz","module":"http_2xx","host":"media-server","service":"searxng","check":"health","layer":"edge","ingress":"rpi5"},
+  {"target":"http://media-server.home:8971/api/auth/first_time_login","module":"http_2xx","host":"media-server","service":"frigate","check":"api","layer":"core"},
+  {"target":"https://nvr.ikovalev.nl/api/auth/first_time_login","module":"http_2xx","host":"media-server","service":"frigate","check":"api","layer":"edge","ingress":"rpi5"},
   {"target":"http://media-server.home:8765/","module":"http_2xx","host":"media-server","service":"jobhunt","check":"web","layer":"core"},
   {"target":"https://jobs.ikovalev.nl/","module":"http_2xx","host":"media-server","service":"jobhunt","check":"web","layer":"edge","ingress":"rpi5"},
   {"target":"media-server.home:5030","module":"tcp","host":"media-server","service":"slskd","check":"listener","layer":"core"},
