@@ -61,8 +61,9 @@
               };
 
               "command:C" = {
-                c = "f23";
-                v = "f24";
+                # Terminals get C-S-c / C-S-v via keyd-application-mapper (home-manager).
+                c = "C-c";
+                v = "C-v";
                 x = "S-delete";
 
                 left = "home";
@@ -204,9 +205,15 @@
         };
       };
     };
+    # keyd-application-mapper needs keyd's socket. When this group exists keyd
+    # setgid()s to it before creating the socket; the unit lacks CAP_SETGID, so
+    # start it with that group already.
+    users.groups.keyd = {};
+    systemd.services.keyd.serviceConfig.Group = "keyd";
     users.users.ikovalev.extraGroups = [
       "scanner"
       "lp"
+      "keyd"
     ];
 
     security.rtkit.enable = true;
