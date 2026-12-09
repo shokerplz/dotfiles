@@ -25,6 +25,7 @@
       self.nixosModules.serviceGitlabRunner
       self.nixosModules.serviceN8N
       self.nixosModules.serviceSearxNG
+      self.nixosModules.serviceFrigate
       ./_hardware-configuration.nix
       ./_packages.nix
     ];
@@ -36,7 +37,7 @@
     boot = {
       supportedFilesystems = ["zfs"];
       zfs.forceImportRoot = false;
-      zfs.extraPools = ["pool0"];
+      zfs.extraPools = ["pool0" "pool1"];
       binfmt.emulatedSystems = ["aarch64-linux"];
       loader.systemd-boot.enable = true;
       kernelParams = ["zfs.zfs_arc_max=3221225472"];
