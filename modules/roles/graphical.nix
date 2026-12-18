@@ -25,6 +25,7 @@
     ];
 
     services = {
+      gnome.at-spi2-core.enable = true;
       udisks2.enable = true;
       gvfs.enable = true;
       xserver.enable = true;
