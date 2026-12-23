@@ -159,6 +159,22 @@ in {
           cmd = "/data/ProjectData/Lichii/play-totk";
           output = "/tmp/tears-of-the-kingdom-sunshine.log";
         }
+        {
+          name = "Grand Theft Auto VI";
+          image-path = "/home/ikovalev/.config/sunshine/covers/gta-vi.png";
+          exclude-global-prep-cmd = "false";
+          auto-detach = "true";
+          prep-cmd = [
+            {
+              do = "${pkgs-current.wlr-randr}/bin/wlr-randr --output DP-2 --mode 1920x1080@120";
+              undo = "${pkgs-current.wlr-randr}/bin/wlr-randr --output DP-2 --mode 2560x1440@143.998993Hz";
+            }
+            noVrr
+          ];
+          # VODKA quick play with the launcher's saved settings; quitting the app in Moonlight stops the game (SIGTERM).
+          cmd = "/data/stripe/ProjectData/vodka/play-gta-vi";
+          output = "/tmp/gta-vi-sunshine.log";
+        }
       ];
     };
   };
