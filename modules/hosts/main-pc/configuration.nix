@@ -20,6 +20,7 @@
       ./_hardware-configuration.nix
       ./_packages.nix
       ./_power.nix
+      ./_scheduler.nix
       ./_amd.nix
       ./_steamvr.nix
       ./_sunshine.nix
