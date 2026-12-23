@@ -32,7 +32,7 @@ in {
     enable = true;
     capSysAdmin = true;
     settings = {
-      output_name = "0";
+      output_name = "DP-2";
       gamepad = "ds5";
     };
     openFirewall = true;
