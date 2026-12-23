@@ -33,6 +33,8 @@ in {
     capSysAdmin = true;
     settings = {
       output_name = "DP-2";
+      # Otherwise every start waits until the "Select what to share" window is answered on this PC.
+      capture = "wlr";
       gamepad = "ds5";
     };
     openFirewall = true;
