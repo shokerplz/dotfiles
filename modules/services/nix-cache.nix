@@ -19,9 +19,6 @@
     services.nginx = {
       enable = true;
       package = pkgs.nginxMainline;
-      appendConfig = ''
-        worker_processes auto;
-      '';
       virtualHosts."cache" = {
         listen = [
           {

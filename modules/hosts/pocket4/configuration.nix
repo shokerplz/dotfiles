@@ -18,7 +18,6 @@
       self.nixosModules.locationHome
       self.nixosModules.serviceNodeExporter
       inputs.nixos-hardware.nixosModules.gpd-pocket-4
-      inputs.gpd-fan-driver.nixosModules.default
       inputs.gpd-fp-driver.nixosModules.default
       ./_hardware-configuration.nix
       ./_overlays.nix
@@ -45,6 +44,8 @@
     virtualisation.libvirtd.onBoot = "ignore";
 
     boot = {
+      # Fan speed and control, in the kernel since 6.18.
+      kernelModules = ["gpd_fan"];
       kernelParams = [
         "amd_iommu=off"
         "amdgpu.gttsize=65536"
@@ -103,7 +104,6 @@
     # Secret Service for Claude desktop so its sign-in survives restarts.
     services.gnome.gnome-keyring.enable = true;
 
-    hardware.gpd-fan.enable = true;
     hardware.amdgpu.opencl.enable = true;
 
     systemd.services.fprintd.serviceConfig = {

@@ -35,9 +35,11 @@
         defaults = {
           dnsProvider = "cloudflare";
           extraLegoFlags = [
-            "--dns.propagation-wait"
+            "--dns.propagation.wait"
             "120s"
           ];
+          # lego refuses the fixed wait next to the flag that turns this check off.
+          dnsRecursivePropagationCheck = true;
           dnsResolver = "8.8.8.8:53";
           environmentFile = "/etc/myacme/cloudflare";
           email = "ivan@ikovalev.nl";

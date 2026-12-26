@@ -112,7 +112,7 @@
       };
       registry = {
         enable = true;
-        port = 10443;
+        settings.http.addr = "0.0.0.0:10443";
         externalPort = 443;
         externalAddress = "registry.ikovalev.nl";
         certFile = "/etc/ssl/certs/registry.ikovalev.nl.crt";
@@ -129,8 +129,6 @@
         activeRecordDeterministicKeyFile = config.sops.secrets."secrets/activeRecordDeterministicKey".path;
       };
     };
-
-    services.dockerRegistry.listenAddress = "0.0.0.0";
 
     systemd.services.gitlab-sshd = {
       after = [

@@ -105,10 +105,8 @@
       libvirtd.onBoot = "ignore";
     };
 
-    hardware.logitech.wireless = {
-      enable = true;
-      enableGraphical = true;
-    };
+    hardware.logitech.wireless.enable = true;
+    programs.solaar.enable = true;
 
     hardware.mediatek-mt7927 = {
       enable = true;

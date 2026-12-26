@@ -36,6 +36,9 @@
     };
 
     boot.kernelPackages = pkgs-old.linuxPackages_rpi4;
+    # The kernel from 25.05 lacks the attributes these options take their defaults from.
+    hardware.deviceTree.enable = true;
+    system.boot.loader.kernelFile = "Image";
 
     systemd.settings.Manager.RuntimeWatchdogSec = "15s";
 

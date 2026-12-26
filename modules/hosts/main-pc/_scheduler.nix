@@ -1,19 +1,17 @@
-{
-  lib,
-  pkgs-current,
-  ...
-}: {
+{pkgs-current, ...}: {
   # Clocks go up sooner in light, bursty loads (slowest 1 % of simulated game frames 1.9 -> 1.4 ms).
   # Same idle power and same speed under full load (2026-12-23).
   powerManagement.cpuFreqGovernor = "performance";
 
   # scx_cake: ~5 % shorter frames in CPU-limited games and hardly any stutter with a compile running,
   # but 3-4 % slower at plain computing. So it only runs while a game is open.
-  services.scx = {
-    enable = true;
-    scheduler = "scx_cake";
+  systemd.services.scx = {
+    description = "Cake CPU scheduler (sched_ext)";
+    serviceConfig = {
+      ExecStart = "${pkgs-current.scx.rustscheds}/bin/scx_cake";
+      Restart = "on-failure";
+    };
   };
-  systemd.services.scx.wantedBy = lib.mkForce [];
 
   systemd.services.game-scheduler = {
     description = "Use the cake CPU scheduler while a game is open";

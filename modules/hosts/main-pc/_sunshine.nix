@@ -1,8 +1,8 @@
 {pkgs-current, ...}: let
   # VRR on the streamed monitor makes Sunshine's screen capture uneven (stream stutters).
   noVrr = {
-    do = "hyprctl keyword misc:vrr 0";
-    undo = "hyprctl keyword misc:vrr 2";
+    do = ''hyprctl eval "hl.config({misc={vrr=0}})"'';
+    undo = ''hyprctl eval "hl.config({misc={vrr=2}})"'';
   };
 in {
   environment.systemPackages = [

@@ -7,13 +7,11 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-24-11.url = "github:nixos/nixpkgs/nixos-24.11";
     nixpkgs-25-05.url = "github:nixos/nixpkgs/nixos-25.05";
-    nixpkgs-current.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-current.url = "github:nixos/nixpkgs/nixos-26.11";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     mt7927.url = "github:cmspam/mt7927-nixos";
 
     nix-local-cache.url = "git+ssh://gitlab@git.ikovalev.nl/nix/nix-local-cache.git";
-
-    gpd-fan-driver.url = "github:Cryolitia/gpd-fan-driver/main";
 
     gpd-fp-driver.url = "github:shokerplz/ft9362-driver/master";
 

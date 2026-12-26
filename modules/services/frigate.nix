@@ -1,7 +1,8 @@
-{inputs, ...}: {
+{...}: {
   flake.nixosModules.serviceFrigate = {
     config,
     lib,
+    pkgs,
     pkgs-unstable,
     ...
   }: let
@@ -35,11 +36,11 @@
     cameraStream = ip: subtype: "rtsp://\${CAMERA_USER}:\${CAMERA_PASSWORD}@${ip}:554/cam/realmonitor?channel=1&subtype=${toString subtype}#backchannel=0";
     restream = name: "rtsp://127.0.0.1:8554/${name}";
 
-    detectionModel = pkgs-unstable.frigate.models.openvino.ssdlite_mobilenet_v2_coco;
+    detectionModel = pkgs.frigate.models.openvino.ssdlite_mobilenet_v2_coco;
 
     # nixpkgs builds the web UI for the site root, but Home Assistant's add-on serves it
     # under its own path. Keep upstream's /BASE_PATH/ placeholder; nginx rewrites it below.
-    frigatePackage = pkgs-unstable.frigate.overrideAttrs (old: {
+    frigatePackage = pkgs.frigate.overrideAttrs (old: {
       passthru =
         old.passthru
         // {
@@ -56,13 +57,7 @@
         };
     });
   in {
-    # Frigate 0.18 needs the module and nginx modules it was packaged with, so
-    # use the nixpkgs-unstable module and evaluate it against unstable packages.
-    disabledModules = ["services/video/frigate.nix"];
-    imports = [
-      ../../secrets/frigate.nix
-      (args: import "${inputs.nixpkgs-unstable}/nixos/modules/services/video/frigate.nix" (args // {pkgs = pkgs-unstable;}))
-    ];
+    imports = [../../secrets/frigate.nix];
 
     services.frigate = {
       enable = true;
@@ -180,8 +175,6 @@
     systemd.services.go2rtc.serviceConfig.EnvironmentFile = config.sops.templates.go2rtc_env.path;
 
     services.nginx = {
-      # Built with the unstable nginx modules the Frigate module asks for.
-      package = lib.mkForce pkgs-unstable.nginxMainline;
       # Any port other than 5000 makes Frigate require a login.
       virtualHosts.${config.services.frigate.hostname} = {
         listen = [
