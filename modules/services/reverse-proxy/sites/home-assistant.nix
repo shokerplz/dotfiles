@@ -25,8 +25,11 @@
           proxy_set_header    Connection  "upgrade";
         '';
         locations."/" = {
-          proxyPass = "http://homeassistant.home:8123";
+          proxyPass = "$home_assistant_upstream";
           proxyWebsockets = true;
+          extraConfig = ''
+            set $home_assistant_upstream http://10.0.1.211:8123;
+          '';
         };
       };
     };

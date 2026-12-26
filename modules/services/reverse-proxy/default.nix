@@ -1,10 +1,8 @@
-{
-  self,
-  ...
-}: {
+{self, ...}: {
   flake.nixosModules.serviceReverseProxy = {
     config,
     lib,
+    pkgs,
     ...
   }: let
     cfg = config.dotfiles.services.reverseProxy;
@@ -18,8 +16,10 @@
       self.nixosModules.reverseProxySiteJobs
       self.nixosModules.reverseProxySiteKino
       self.nixosModules.reverseProxySiteMonitoring
+      self.nixosModules.reverseProxySiteMusic
       self.nixosModules.reverseProxySiteN8N
       self.nixosModules.reverseProxySiteNixCache
+      self.nixosModules.reverseProxySiteNvr
       self.nixosModules.reverseProxySiteSearxNG
     ];
 
@@ -35,9 +35,11 @@
         defaults = {
           dnsProvider = "cloudflare";
           extraLegoFlags = [
-            "--dns.propagation-wait"
+            "--dns.propagation.wait"
             "120s"
           ];
+          # lego refuses the fixed wait next to the flag that turns this check off.
+          dnsRecursivePropagationCheck = true;
           dnsResolver = "8.8.8.8:53";
           environmentFile = "/etc/myacme/cloudflare";
           email = "ivan@ikovalev.nl";
@@ -48,6 +50,7 @@
 
       services.nginx = {
         enable = true;
+        package = pkgs.nginxMainline;
         resolver = {
           addresses = ["10.0.1.1"];
           ipv6 = false;

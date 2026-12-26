@@ -18,7 +18,6 @@
       self.nixosModules.locationHome
       self.nixosModules.serviceNodeExporter
       inputs.nixos-hardware.nixosModules.gpd-pocket-4
-      inputs.gpd-fan-driver.nixosModules.default
       inputs.gpd-fp-driver.nixosModules.default
       ./_hardware-configuration.nix
       ./_overlays.nix
@@ -45,6 +44,8 @@
     virtualisation.libvirtd.onBoot = "ignore";
 
     boot = {
+      # Fan speed and control, in the kernel since 6.18.
+      kernelModules = ["gpd_fan"];
       kernelParams = [
         "amd_iommu=off"
         "amdgpu.gttsize=65536"
@@ -92,7 +93,17 @@
     services.resolved.enable = true;
     networking.nameservers = ["127.0.0.53"];
 
-    hardware.gpd-fan.enable = true;
+    # Claude desktop keeps its device key in the TPM (cloud Cowork Computer Use).
+    # Must sort before 73-seat-late.rules for uaccess, so not extraRules (99-local).
+    services.udev.packages = [
+      (pkgs.writeTextDir "lib/udev/rules.d/70-claude-desktop-extra-tpm.rules" ''
+        SUBSYSTEM=="tpmrm", KERNEL=="tpmrm[0-9]*", ACTION!="remove", TAG+="uaccess"
+      '')
+    ];
+
+    # Secret Service for Claude desktop so its sign-in survives restarts.
+    services.gnome.gnome-keyring.enable = true;
+
     hardware.amdgpu.opencl.enable = true;
 
     systemd.services.fprintd.serviceConfig = {

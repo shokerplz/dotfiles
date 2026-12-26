@@ -9,6 +9,8 @@
         enable = true;
         withUWSM = true;
       };
+      # Noctalia screen recorder plugin; installs gsr-kms-server with the capability it needs.
+      gpu-screen-recorder.enable = true;
     };
     networking.domain = "home";
 
@@ -23,6 +25,7 @@
     ];
 
     services = {
+      gnome.at-spi2-core.enable = true;
       udisks2.enable = true;
       gvfs.enable = true;
       xserver.enable = true;
@@ -52,7 +55,6 @@
         enable = true;
         keyboards = {
           default = {
-            ids = ["3434:0e20"]; # Only Keychron k2
             settings = {
               main = {
                 leftmeta = "layer(command)";
@@ -60,8 +62,9 @@
               };
 
               "command:C" = {
-                c = "C-insert";
-                v = "S-insert";
+                # Terminals get C-S-c / C-S-v via keyd-application-mapper (home-manager).
+                c = "C-c";
+                v = "C-v";
                 x = "S-delete";
 
                 left = "home";
@@ -203,9 +206,15 @@
         };
       };
     };
+    # keyd-application-mapper needs keyd's socket. When this group exists keyd
+    # setgid()s to it before creating the socket; the unit lacks CAP_SETGID, so
+    # start it with that group already.
+    users.groups.keyd = {};
+    systemd.services.keyd.serviceConfig.Group = "keyd";
     users.users.ikovalev.extraGroups = [
       "scanner"
       "lp"
+      "keyd"
     ];
 
     security.rtkit.enable = true;

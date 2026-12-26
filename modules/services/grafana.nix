@@ -13,6 +13,16 @@
       dataDir = "/var/data/grafana";
       provision = {
         enable = true;
+        dashboards.settings = {
+          apiVersion = 1;
+          providers = [
+            {
+              name = "dotfiles";
+              allowUiUpdates = true;
+              options.path = ../services/grafana-dashboards;
+            }
+          ];
+        };
         datasources.settings = {
           apiVersion = 1;
           datasources = [
@@ -25,6 +35,15 @@
               name = "Loki";
               type = "loki";
               url = "http://media-server.home:3100";
+            }
+            {
+              name = "Alertmanager";
+              type = "alertmanager";
+              url = "http://127.0.0.1:9093";
+              jsonData = {
+                implementation = "prometheus";
+                handleGrafanaManagedAlerts = false;
+              };
             }
           ];
         };

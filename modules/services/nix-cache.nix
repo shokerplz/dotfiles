@@ -18,6 +18,7 @@
 
     services.nginx = {
       enable = true;
+      package = pkgs.nginxMainline;
       virtualHosts."cache" = {
         listen = [
           {
@@ -27,15 +28,19 @@
         ];
         default = true;
         serverName = "cache nix-cache.ikovalev.nl";
-        root = "/mnt/zfs-pool0/nix-cache/cache";
+        root = "/mnt/ssd/nix-cache/cache";
         extraConfig = ''
           autoindex on;
+          # Disk reads go to a thread pool so one big NAR cannot stall every
+          # other request. sendfile measured 3x slower for parallel NARs.
+          aio threads;
+          sendfile off;
+          output_buffers 2 8m;
         '';
       };
     };
 
-    systemd.services.nix-local-cache-server.environment.GIT_SSH_COMMAND =
-      "ssh -i ${config.sops.secrets.git_key.path} -o IdentitiesOnly=yes";
+    systemd.services.nix-local-cache-server.environment.GIT_SSH_COMMAND = "ssh -i ${config.sops.secrets.git_key.path} -o IdentitiesOnly=yes";
 
     programs.ssh.knownHosts = {
       "github.com" = {
@@ -59,7 +64,8 @@
       package = inputs.nix-local-cache.packages.${pkgs.stdenv.hostPlatform.system}.server;
       port = 21080;
       workerThreads = 2;
-      workingDir = "/mnt/zfs-pool0/nix-cache";
+      workingDir = "/mnt/ssd/nix-cache";
+      gcRetentionDays = 30;
       secretKeyFile = config.sops.secrets.nix_cache_private_key.path;
     };
 
