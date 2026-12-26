@@ -12,7 +12,8 @@
   services.lact = {
     enable = true;
     settings = {
-      version = 5;
+      # Has to be LACT's current one: it upgrades older configs in place and exits, as this file is read-only.
+      version = 7;
       # LACT refuses a config without this section.
       daemon = {
         log_level = "info";
