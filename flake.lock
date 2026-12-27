@@ -176,6 +176,7 @@
       "original": {
         "owner": "cmspam",
         "repo": "mt7927-nixos",
+        "rev": "5211f1800d4ce01c1adc8dabc5534f7be49626a9",
         "type": "github"
       }
     },
