@@ -8,7 +8,9 @@
     nixpkgs-24-11.url = "github:nixos/nixpkgs/nixos-24.11";
     nixpkgs-current.url = "github:nixos/nixpkgs/nixos-26.11";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    mt7927.url = "github:cmspam/mt7927-nixos";
+    # Pinned: later revisions use the Linux 7.4 driver source, which does not build.
+    # Unpin once https://github.com/cmspam/mt7927-nixos/issues/8 is fixed.
+    mt7927.url = "github:cmspam/mt7927-nixos/5211f1800d4ce01c1adc8dabc5534f7be49626a9";
 
     nix-local-cache.url = "git+ssh://gitlab@git.ikovalev.nl/nix/nix-local-cache.git";
 
