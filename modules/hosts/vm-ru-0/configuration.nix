@@ -20,6 +20,9 @@
 
     nixpkgs.pkgs = pkgs-current;
 
+    # Lookups on cachix.org hang from here, and every deploy with them.
+    nix.settings.substituters = lib.mkForce ["https://cache.nixos.org"];
+
     boot.initrd.availableKernelModules = [
       "ahci"
       "sd_mod"

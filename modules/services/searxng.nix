@@ -24,6 +24,16 @@
         ui = {
           theme_args.simple_style = "auto";
         };
+        # These block our IP with CAPTCHAs on nearly every query.
+        engines =
+          map (name: {
+            inherit name;
+            disabled = true;
+          }) ["brave" "duckduckgo" "google" "startpage"]
+          ++ map (name: {
+            inherit name;
+            disabled = false;
+          }) ["seznam" "yandex"];
       };
     };
 

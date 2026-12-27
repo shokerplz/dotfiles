@@ -15,6 +15,8 @@ in {
           "/mnt/zfs-pool0/nextcloud/config:/config"
         ];
         ports = ["20443:443/tcp"];
+        # Keep it out of swap: a swapped-out page load takes 0.3-0.8s instead of 0.04s.
+        extraOptions = ["--memory-reservation=300m"];
       };
 
       # Nextcloud recommends a dedicated Collabora service for Office.

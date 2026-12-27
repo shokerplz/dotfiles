@@ -130,6 +130,14 @@
       };
     };
 
+    # Keep what serves page loads out of swap. Sidekiq has no protection on purpose.
+    # Protection is capped by every parent slice, see system.slice in the host config.
+    systemd.slices.system-gitlab.sliceConfig.MemoryLow = "2200M";
+    systemd.services.gitlab.serviceConfig.MemoryLow = "1800M";
+    systemd.services.gitaly.serviceConfig.MemoryLow = "400M";
+    systemd.services.postgresql.serviceConfig.MemoryLow = "300M";
+    systemd.services.redis-gitlab.serviceConfig.MemoryLow = "50M";
+
     systemd.services.gitlab-sshd = {
       after = [
         "network.target"

@@ -70,6 +70,9 @@
       }
     ];
 
+    # Sum of the MemoryLow values of GitLab, its database and Nextcloud.
+    systemd.slices.system.sliceConfig.MemoryLow = "2850M";
+
     # Pin postgresql version explicitly. By default it depends on system.stateVersion
     services.postgresql.package = pkgs-current.postgresql_17;
 
