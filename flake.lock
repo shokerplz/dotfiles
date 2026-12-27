@@ -187,11 +187,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795205093,
-        "narHash": "sha256-VfMq4hySFx9wwV0ZLqD+4IaRRVp54qRP0KCEK3A0P38=",
+        "lastModified": 1798373168,
+        "narHash": "sha256-DlnWeaL3l86ct2gW3xoIAd+2mMjoq/HjX3XW7tllmdo=",
         "ref": "refs/heads/master",
-        "rev": "a2144a1a5988480bb26d104462688535d2e5a141",
-        "revCount": 57,
+        "rev": "a9129270fa17e103b56820e0e64681d3985a0cf2",
+        "revCount": 58,
         "type": "git",
         "url": "ssh://gitlab@git.ikovalev.nl/nix/nix-local-cache.git"
       },
