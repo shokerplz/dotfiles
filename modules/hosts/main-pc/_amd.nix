@@ -22,7 +22,7 @@
       gpus."1002:7550-1043:061A-0000:03:00.0" = {
         voltage_offset = -60; # mV, stock 0
         max_memory_clock = 1375; # MHz, stock 1259
-        power_cap = 374.0; # W, stock 317
+        power_cap = 335.0; # W, stock 317. 374 - max, but fans are loud af. Need to change thermal paste or mod cooling first to unlock it
       };
     };
   };
