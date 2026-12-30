@@ -59,7 +59,7 @@
       ];
       # Allows to virtualise arm
       binfmt.emulatedSystems = ["aarch64-linux"];
-      kernelModules = ["kvm-amd"];
+      kernelModules = ["kvm-amd" "nct6775"];
 
       kernel.sysctl = {
         "vm.swappiness" = 10;
