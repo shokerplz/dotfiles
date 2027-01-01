@@ -22,7 +22,7 @@
       gpus."1002:7550-1043:061A-0000:03:00.0" = {
         voltage_offset = -60; # mV, stock 0
         max_memory_clock = 1375; # MHz, stock 1259
-        power_cap = 350.0; # W, stock 317, max 374. Heavy 3D already runs the hotspot at ~95 C with fans at 100%, needs new thermal paste to go higher
+        power_cap = 350.0; # W, stock 317, max 374
       };
     };
   };
