@@ -1,5 +1,7 @@
 {self, ...}: {
   flake.nixosModules.mediaServerConfiguration = {
+    config,
+    lib,
     pkgs-current,
     pkgs-unstable,
     ...
@@ -47,6 +49,12 @@
     };
 
     services.zfs.autoScrub.enable = true;
+    # Both pools share one USB controller, which died when they were scrubbed together.
+    systemd.services.zfs-scrub.script = lib.mkForce ''
+      ${config.boot.zfs.package}/bin/zpool scrub -w pool0
+      sleep 1h
+      ${config.boot.zfs.package}/bin/zpool scrub -w pool1
+    '';
 
     nix.settings.extra-platforms = ["aarch64-linux"];
 
